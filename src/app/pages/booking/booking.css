@@ -1,0 +1,5 @@
+/* Gradient header for table */
+.thead-gradient {
+  background: linear-gradient(90deg, #ff8c00, #ffcc00); /* orange to yellow */
+  color: #fff;
+}

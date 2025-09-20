@@ -1,0 +1,48 @@
+.simple-navbar {
+  background: linear-gradient(90deg, #6a11cb, #2575fc); /* gradient colors */
+  padding: 0.75rem 1rem;
+  border-bottom: none;
+  animation: fadeDown 0.6s ease-in-out;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: #fff; /* white text over gradient */
+  text-decoration: none;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li {
+  margin-left: 15px;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: #f0f0f0; /* lighter text */
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+  display: inline-block;
+}
+
+.nav-list a:hover {
+  background-color: rgba(255, 255, 255, 0.2); /* soft hover effect */
+  color: #fff;
+}
+
+@keyframes fadeDown {
+  from {
+    transform: translateY(-15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

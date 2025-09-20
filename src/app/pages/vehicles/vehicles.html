@@ -1,0 +1,178 @@
+<div class="container my-4">
+  <div class="row">
+    <!-- Left side – Table -->
+    <div class="col-8 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-warning fw-bold">
+          <h5 class="mb-0"><i class="fa fa-car"></i> Vehicle List</h5>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Sr No</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Color</th>
+                <th>Daily Rate</th>
+                <th>Reg No</th>
+                <th>Image</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of vehicles; track $index) {
+              <tr>
+                <td>
+                  {{ $index + 1 }}
+                </td>
+                <td>
+                  {{ item.brand }}
+                </td>
+                <td>
+                  {{ item.model }}
+                </td>
+                <td>
+                  {{ item.year }}
+                </td>
+                <td>
+                  {{ item.color }}
+                </td>
+                <td>
+                  {{ item.dailyRate }}
+                </td>
+                <td>
+                  {{ item.regNo }}
+                </td>
+                <td>
+                  <img
+                    src="https://via.placeholder.com/50"
+                    class="img-thumbnail"
+                    alt="Car"
+                  />
+                </td>
+                <td>
+                  <button
+                    (click)="onUpdate(item)"
+                    class="btn btn-sm btn-warning me-1"
+                  >
+                    <i class="fa fa-pencil"></i>
+                  </button>
+                  <button
+                    (click)="onDelete(item.carId)"
+                    class="btn btn-sm btn-danger"
+                  >
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right side – Form -->
+    <div class="col-4 mb-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-warning fw-bold">
+          <h5 class="mb-0"><i class="fa fa-plus"></i> Add / Edit Vehicle</h5>
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="mb-2">
+              <label class="form-label">Brand</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newCarObj.brand"
+                name="brand"
+                placeholder="Enter brand"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Model</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newCarObj.model"
+                name="model"
+                placeholder="Enter model"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Year</label>
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="newCarObj.year"
+                name="year"
+                placeholder="Enter year"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Color</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newCarObj.color"
+                name="color"
+                placeholder="Enter color"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Daily Rate</label>
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="newCarObj.dailyRate"
+                name="dailyRate"
+                placeholder="Enter daily rate"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Registration No</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newCarObj.regNo"
+                name="regNo"
+                placeholder="Enter registration number"
+              />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Car Image URL</label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newCarObj.carImage"
+                name="carImage"
+                placeholder="Enter image URL"
+              />
+            </div>
+            @if (newCarObj.carId == 0) {
+            <button
+              type="button"
+              (click)="onSaveVehicle()"
+              class="btn btn-success w-100"
+            >
+              <i class="fa fa-save"></i> Save Vehicle
+            </button>
+            }@else {
+            <button
+              type="button"
+              (click)="onUpdateVehicle()"
+              class="btn btn-warning w-100"
+            >
+              <i class="fa fa-save"></i> Update Vehicle
+            </button>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+::cue/* Sidebar */
+.sidebar {
+  min-height: 100vh;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar .nav-link {
+  color: #333;
+  font-weight: 500;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+  background-color: #f0ad4e;
+  color: #fff;
+  border-radius: 5px;
+}
+
+/* Stat Cards */
+.stat-card {
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}

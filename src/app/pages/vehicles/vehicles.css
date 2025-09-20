@@ -1,0 +1,9 @@
+.card-header h5 {
+  font-size: 1rem;
+}
+
+img.img-thumbnail {
+  width: 50px;
+  height: 35px;
+  object-fit: cover;
+}
